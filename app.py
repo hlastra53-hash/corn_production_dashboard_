@@ -1,3 +1,4 @@
+
 import os
 import streamlit as st
 import pandas as pd
@@ -36,21 +37,131 @@ st.markdown("""
     max-width: 1500px;
 }
 
+/* SIDEBAR BACKGROUND */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #123a28, #1c5639);
 }
 
-section[data-testid="stSidebar"] * {
-    color: #ffffff;
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] label p,
+section[data-testid="stSidebar"] .stCaption,
+section[data-testid="stSidebar"] small {
+    color: #ffffff !important;
 }
 
+/* SIDEBAR INPUTS */
+section[data-testid="stSidebar"] input,
+section[data-testid="stSidebar"] textarea {
+    background-color: #ffffff !important;
+    color: #173b29 !important;
+    -webkit-text-fill-color: #173b29 !important;
+    border: 1px solid #c9d9ce !important;
+    border-radius: 8px !important;
+}
+
+/* SELECTBOX */
+section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background-color: #ffffff !important;
+    border-color: #c9d9ce !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="select"] input {
+    color: #173b29 !important;
+    -webkit-text-fill-color: #173b29 !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="select"] span,
+section[data-testid="stSidebar"] [data-baseweb="select"] div {
+    color: #173b29 !important;
+}
+
+/* DROPDOWN OPTIONS */
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[role="listbox"] {
+    background-color: #ffffff !important;
+}
+
+[role="option"] {
+    background-color: #ffffff !important;
+    color: #173b29 !important;
+}
+
+[role="option"]:hover {
+    background-color: #e9f4ec !important;
+    color: #153f2b !important;
+}
+
+/* FILE UPLOADER */
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] {
+    background: rgba(255,255,255,0.10) !important;
+    border: 1px dashed rgba(255,255,255,0.65) !important;
+    border-radius: 12px !important;
+    padding: 10px !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] section {
+    background: #ffffff !important;
+    border-radius: 8px !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] section,
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] section * {
+    color: #173b29 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] button {
+    background: #26734d !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* LOGOUT BUTTON */
+section[data-testid="stSidebar"] .stButton button {
+    background: #ffffff !important;
+    color: #174b31 !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 9px !important;
+    font-weight: 700 !important;
+}
+
+section[data-testid="stSidebar"] .stButton button:hover {
+    background: #e5f1e8 !important;
+    color: #123a28 !important;
+}
+
+/* RADIO NAVIGATION */
+section[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: transparent !important;
+    border-radius: 8px !important;
+}
+
+section[data-testid="stSidebar"] [role="radiogroup"] label p {
+    color: #ffffff !important;
+}
+
+/* MULTISELECT */
+section[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background: #26734d !important;
+}
+
+section[data-testid="stSidebar"] [data-baseweb="tag"] span {
+    color: #ffffff !important;
+}
+
+/* MAIN HEADINGS */
 h1, h2, h3 {
     color: #153f2b;
     font-weight: 700;
 }
 
+/* METRIC CARDS */
 [data-testid="stMetric"] {
-    background: white;
+    background: #ffffff;
     border: 1px solid #e2ebe3;
     border-radius: 16px;
     padding: 18px;
@@ -58,25 +169,30 @@ h1, h2, h3 {
 }
 
 [data-testid="stMetricLabel"] {
-    color: #718176;
+    color: #718176 !important;
     font-weight: 600;
 }
 
 [data-testid="stMetricValue"] {
-    color: #174b31;
+    color: #174b31 !important;
     font-weight: 800;
 }
 
+/* BUTTONS */
 .stButton button,
 .stDownloadButton button {
     border-radius: 10px;
     font-weight: 700;
 }
 
-hr {
-    border-color: #e2ebe3;
+/* TABLES */
+div[data-testid="stDataFrame"] {
+    border: 1px solid #e2ebe3;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
+/* HERO HEADER */
 .hero {
     background: linear-gradient(115deg, #123a28, #26734d, #4b9668);
     border-radius: 20px;
@@ -92,7 +208,7 @@ hr {
 }
 
 .hero p {
-    color: #e6f4e9;
+    color: #e6f4e9 !important;
     margin: 0;
 }
 
@@ -104,10 +220,8 @@ hr {
     text-transform: uppercase;
 }
 
-div[data-testid="stDataFrame"] {
-    border: 1px solid #e2ebe3;
-    border-radius: 12px;
-    overflow: hidden;
+hr {
+    border-color: #e2ebe3;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -212,7 +326,6 @@ def prepare_data(raw):
         raise ValueError(f"Missing columns: {missing}")
 
     df["Province"] = df["Province"].astype(str).str.strip()
-
     df["Croptype"] = df["Croptype"].astype(str).str.strip()
 
     df["Year"] = pd.to_numeric(
@@ -228,10 +341,7 @@ def prepare_data(raw):
     )
 
     df["Quarter"] = pd.to_numeric(
-        quarter_text.str.extract(
-            r"([1-4])",
-            expand=False
-        ),
+        quarter_text.str.extract(r"([1-4])", expand=False),
         errors="coerce"
     )
 
@@ -309,7 +419,8 @@ def get_data():
 
     uploaded = st.sidebar.file_uploader(
         "Upload cleaned PSA CSV",
-        type=["csv"]
+        type=["csv"],
+        help="Expected columns: Province, Croptype, Year, Quarter, Production_MT"
     )
 
     if uploaded is not None:
@@ -331,8 +442,8 @@ def get_data():
 
         return prepare_data(raw)
 
-    st.warning(
-        "Dataset not found. Upload your cleaned CSV using the sidebar."
+    st.sidebar.warning(
+        "Dataset not found. Upload your cleaned CSV above."
     )
 
     st.stop()
@@ -376,7 +487,6 @@ def forecast_analysis(series):
     series = series.dropna().astype(float)
 
     if len(series) < 16:
-
         raise ValueError(
             "At least 16 quarterly observations are recommended."
         )
@@ -389,10 +499,7 @@ def forecast_analysis(series):
         2
     )[:len(test)]
 
-    baseline_mae = mean_absolute_error(
-        test,
-        baseline_pred
-    )
+    baseline_mae = mean_absolute_error(test, baseline_pred)
 
     baseline_rmse = np.sqrt(
         mean_squared_error(test, baseline_pred)
@@ -405,10 +512,7 @@ def forecast_analysis(series):
         )
     )
 
-    baseline_mase = (
-        baseline_mae / scale
-        if scale else np.nan
-    )
+    baseline_mase = baseline_mae / scale if scale else np.nan
 
     results = {
         "Seasonal Naive": {
@@ -434,15 +538,8 @@ def forecast_analysis(series):
         pred = fitted.forecast(len(test))
 
         mae = mean_absolute_error(test, pred)
-
-        rmse = np.sqrt(
-            mean_squared_error(test, pred)
-        )
-
-        mase = (
-            mae / scale
-            if scale else np.nan
-        )
+        rmse = np.sqrt(mean_squared_error(test, pred))
+        mase = mae / scale if scale else np.nan
 
         results["Holt-Winters"] = {
             "MAE": mae,
@@ -451,7 +548,6 @@ def forecast_analysis(series):
         }
 
         if mae < best_mae:
-
             best_name = "Holt-Winters"
             best_mae = mae
 
@@ -489,7 +585,6 @@ def anomaly_analysis(series):
     series = series.dropna().astype(float)
 
     if len(series) < 12:
-
         raise ValueError(
             "At least 12 quarterly observations are required."
         )
@@ -503,34 +598,20 @@ def anomaly_analysis(series):
     residual = fitted.resid
 
     median = np.median(residual)
-
-    mad = np.median(
-        np.abs(residual - median)
-    )
+    mad = np.median(np.abs(residual - median))
 
     if mad == 0:
-
         scores = np.zeros(len(residual))
-
     else:
-
-        scores = (
-            0.6745 * (residual - median) / mad
-        )
+        scores = 0.6745 * (residual - median) / mad
 
     return pd.DataFrame({
 
         "Date": series.index,
-
         "Production_MT": series.values,
-
         "Residual": np.asarray(residual),
-
         "Modified Z-Score": np.asarray(scores),
-
-        "Potential Anomaly": (
-            np.abs(np.asarray(scores)) > 3.5
-        )
+        "Potential Anomaly": np.abs(np.asarray(scores)) > 3.5
 
     })
 
@@ -543,9 +624,7 @@ def style_chart(fig, height=380):
     fig.update_layout(
 
         height=height,
-
         paper_bgcolor="rgba(0,0,0,0)",
-
         plot_bgcolor="white",
 
         font=dict(
@@ -602,23 +681,17 @@ def page_header(eyebrow, title, description):
 with st.sidebar:
 
     st.markdown("# 🌽 Corn Insights")
-
     st.caption("AGUSAN DEL SUR · QUARTERLY DATA")
 
     st.markdown("---")
 
     st.markdown("### 👤 USER PROFILE")
-
-    st.write(
-        f"**{st.session_state.get('username', 'Analyst')}**"
-    )
-
+    st.write(f"**{st.session_state.get('username', 'Analyst')}**")
     st.caption("Dashboard Analyst")
 
     if st.button("↪ Log out", use_container_width=True):
 
         st.session_state["authenticated"] = False
-
         st.session_state.pop("username", None)
 
         st.rerun()
@@ -656,11 +729,8 @@ with st.sidebar:
     max_year = int(df["Year"].max())
 
     if min_year == max_year:
-
         year_range = (min_year, max_year)
-
     else:
-
         year_range = st.slider(
             "Year range",
             min_year,
@@ -676,11 +746,9 @@ with st.sidebar:
     )
 
     if not selected_quarters:
-
         selected_quarters = [1, 2, 3, 4]
 
     st.markdown("---")
-
     st.caption("Data Source: PSA OpenSTAT")
     st.caption("Academic Prototype · 2026")
 
@@ -690,15 +758,8 @@ with st.sidebar:
 # =====================================================
 filtered = df[
     (df["Croptype"] == selected_crop)
-    & (
-        df["Year"].between(
-            year_range[0],
-            year_range[1]
-        )
-    )
-    & (
-        df["Quarter"].isin(selected_quarters)
-    )
+    & (df["Year"].between(year_range[0], year_range[1]))
+    & (df["Quarter"].isin(selected_quarters))
 ].copy()
 
 
@@ -731,13 +792,10 @@ if page == "Dashboard Overview":
     )
 
     if filtered.empty:
-
         st.warning("No records match the selected filters.")
-
     else:
 
         total = filtered["Production_MT"].sum()
-
         avg = filtered["Production_MT"].mean()
 
         peak = filtered.loc[
@@ -746,21 +804,9 @@ if page == "Dashboard Overview":
 
         c1, c2, c3, c4 = st.columns(4)
 
-        c1.metric(
-            "Total Production",
-            f"{total:,.2f} MT"
-        )
-
-        c2.metric(
-            "Quarterly Average",
-            f"{avg:,.2f} MT"
-        )
-
-        c3.metric(
-            "Records Displayed",
-            f"{len(filtered):,}"
-        )
-
+        c1.metric("Total Production", f"{total:,.2f} MT")
+        c2.metric("Quarterly Average", f"{avg:,.2f} MT")
+        c3.metric("Records Displayed", f"{len(filtered):,}")
         c4.metric(
             "Highest Quarter",
             f"{int(peak['Year'])} Q{int(peak['Quarter'])}"
@@ -769,10 +815,7 @@ if page == "Dashboard Overview":
     st.markdown("### Production Trends")
 
     trend = df[
-        df["Year"].between(
-            year_range[0],
-            year_range[1]
-        )
+        df["Year"].between(year_range[0], year_range[1])
     ]
 
     trend = trend[
@@ -799,10 +842,7 @@ if page == "Dashboard Overview":
             ]
         )
 
-        fig.update_traces(
-            line_width=3,
-            marker_size=7
-        )
+        fig.update_traces(line_width=3, marker_size=7)
 
         fig.update_layout(
             xaxis_title="Year",
@@ -881,9 +921,7 @@ if page == "Dashboard Overview":
                 use_container_width=True
             )
 
-    st.caption(
-        "Figures are calculated from the loaded PSA dataset."
-    )
+    st.caption("Figures are calculated from the loaded PSA dataset.")
 
 
 # =====================================================
@@ -898,9 +936,7 @@ elif page == "Data Exploration":
     )
 
     if filtered.empty:
-
         st.warning("No records match the selected filters.")
-
     else:
 
         col_a, col_b = st.columns(2)
@@ -952,13 +988,7 @@ elif page == "Data Exploration":
         st.markdown("### Dataset Records")
 
         view = filtered[
-            [
-                "Province",
-                "Croptype",
-                "Year",
-                "Quarter",
-                "Production_MT"
-            ]
+            ["Province", "Croptype", "Year", "Quarter", "Production_MT"]
         ].copy()
 
         view["Quarter"] = view["Quarter"].map(
@@ -999,9 +1029,7 @@ elif page == "Forecasting Analysis":
 
         series = quarterly_series(selected_crop)
 
-        results, best_model, future = forecast_analysis(
-            series
-        )
+        results, best_model, future = forecast_analysis(series)
 
         metrics = pd.DataFrame(results).T
 
@@ -1009,15 +1037,8 @@ elif page == "Forecasting Analysis":
 
         with c1:
 
-            st.metric(
-                "Selected Model",
-                best_model
-            )
-
-            st.metric(
-                "History Available",
-                f"{len(series)} quarters"
-            )
+            st.metric("Selected Model", best_model)
+            st.metric("History Available", f"{len(series)} quarters")
 
         with c2:
 
@@ -1061,10 +1082,7 @@ elif page == "Forecasting Analysis":
                 y=series.values,
                 mode="lines+markers",
                 name="Historical Production",
-                line=dict(
-                    color="#26734d",
-                    width=3
-                )
+                line=dict(color="#26734d", width=3)
             )
         )
 
@@ -1074,11 +1092,7 @@ elif page == "Forecasting Analysis":
                 y=future,
                 mode="lines+markers",
                 name="Forecast",
-                line=dict(
-                    color="#d1a84b",
-                    width=3,
-                    dash="dash"
-                )
+                line=dict(color="#d1a84b", width=3, dash="dash")
             )
         )
 
@@ -1106,10 +1120,7 @@ elif page == "Forecasting Analysis":
         )
 
     except Exception as exc:
-
-        st.error(
-            f"Forecasting analysis could not be completed: {exc}"
-        )
+        st.error(f"Forecasting analysis could not be completed: {exc}")
 
 
 # =====================================================
@@ -1131,7 +1142,6 @@ elif page == "Anomaly Detection":
     try:
 
         series = quarterly_series(selected_crop)
-
         anomalies = anomaly_analysis(series)
 
         flagged = anomalies[
@@ -1140,20 +1150,9 @@ elif page == "Anomaly Detection":
 
         a, b, c = st.columns(3)
 
-        a.metric(
-            "Observations Analyzed",
-            len(anomalies)
-        )
-
-        b.metric(
-            "Potential Anomalies",
-            len(flagged)
-        )
-
-        c.metric(
-            "Detection Threshold",
-            "±3.5"
-        )
+        a.metric("Observations Analyzed", len(anomalies))
+        b.metric("Potential Anomalies", len(flagged))
+        c.metric("Detection Threshold", "±3.5")
 
         fig = go.Figure()
 
@@ -1163,10 +1162,7 @@ elif page == "Anomaly Detection":
                 y=anomalies["Production_MT"],
                 mode="lines",
                 name="Production",
-                line=dict(
-                    color="#26734d",
-                    width=3
-                )
+                line=dict(color="#26734d", width=3)
             )
         )
 
@@ -1230,10 +1226,7 @@ elif page == "Anomaly Detection":
         )
 
     except Exception as exc:
-
-        st.error(
-            f"Anomaly detection could not be completed: {exc}"
-        )
+        st.error(f"Anomaly detection could not be completed: {exc}")
 
 
 # =====================================================
@@ -1253,16 +1246,10 @@ elif page == "Insights & Decision Support":
 
     else:
 
-        annual = filtered.groupby(
-            "Year"
-        )["Production_MT"].sum()
-
-        quarter = filtered.groupby(
-            "Quarter"
-        )["Production_MT"].mean()
+        annual = filtered.groupby("Year")["Production_MT"].sum()
+        quarter = filtered.groupby("Quarter")["Production_MT"].mean()
 
         highest_year = int(annual.idxmax())
-
         highest_quarter = int(quarter.idxmax())
 
         col1, col2 = st.columns(2)
@@ -1323,13 +1310,7 @@ elif page == "Reports":
     )
 
     report = filtered[
-        [
-            "Province",
-            "Croptype",
-            "Year",
-            "Quarter",
-            "Production_MT"
-        ]
+        ["Province", "Croptype", "Year", "Quarter", "Production_MT"]
     ].copy()
 
     report["Quarter"] = report["Quarter"].map(
@@ -1338,20 +1319,9 @@ elif page == "Reports":
 
     r1, r2, r3 = st.columns(3)
 
-    r1.metric(
-        "Report Records",
-        f"{len(report):,}"
-    )
-
-    r2.metric(
-        "Corn Category",
-        selected_crop
-    )
-
-    r3.metric(
-        "Selected Years",
-        f"{year_range[0]}–{year_range[1]}"
-    )
+    r1.metric("Report Records", f"{len(report):,}")
+    r2.metric("Corn Category", selected_crop)
+    r3.metric("Selected Years", f"{year_range[0]}–{year_range[1]}")
 
     st.markdown("### Production Data Report")
 
