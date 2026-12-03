@@ -410,6 +410,7 @@ def prepare_data(raw):
     )
     df["Production_MT"] = pd.to_numeric(df["Production_MT"], errors="coerce")
 
+    rows_before = len(df)
     df = df.dropna(subset=["Year", "Quarter", "Production_MT"]).copy()
     df = df[df["Quarter"].between(1, 4)].copy()
 
@@ -427,7 +428,9 @@ def prepare_data(raw):
     })
     df["Period"] = df["Year"].astype(str) + " Q" + df["Quarter"].astype(str)
 
-    return df.sort_values(["Croptype", "Date"]).reset_index(drop=True)
+    df = df.sort_values(["Croptype", "Date"]).reset_index(drop=True)
+    df.attrs["rows_removed"] = rows_before - len(df)
+    return df
 
 
 def read_csv_file(source):
@@ -683,6 +686,58 @@ def anomaly_analysis(series):
         "Modified Z-Score": np.asarray(scores),
         "Potential Anomaly": np.abs(np.asarray(scores)) > 3.5
     })
+
+
+def analysis_summary(category):
+    # Uses the full history of the category, not the year/quarter filters
+    series = quarterly_series(category)
+    lines, actions = [], []
+    by_quarter = series.groupby(series.index.quarter).mean()
+    low, high = int(by_quarter.idxmin()), int(by_quarter.idxmax())
+    lines.append(
+        f"Q{high} has the highest average production ({by_quarter[high]:,.2f} MT) "
+        f"and Q{low} the lowest ({by_quarter[low]:,.2f} MT)."
+    )
+    actions.append(
+        f"Prepare harvest handling and storage ahead of Q{high}, and review the "
+        f"reasons for low output in Q{low} with agriculture personnel."
+    )
+
+    try:
+        results, model, future = forecast_analysis(series)
+        last_year = series.iloc[-4:].sum()
+        change = (future.sum() - last_year) / last_year * 100 if last_year else 0
+        lines.append(
+            f"{model} forecasts {future.sum():,.2f} MT for the next four quarters, "
+            f"{change:+.1f}% compared with the last four "
+            f"(test MAE {results[model]['MAE']:,.2f} MT)."
+        )
+        if change < -5:
+            actions.append("The forecast is lower: review support needs before the next cropping period.")
+        elif change > 5:
+            actions.append("The forecast is higher: check post-harvest and market capacity.")
+        else:
+            actions.append("The forecast is stable: continue regular quarterly monitoring.")
+    except Exception as exc:
+        lines.append(f"Forecast not available: {exc}")
+
+    try:
+        table = anomaly_analysis(series)
+        flagged = table[table["Potential Anomaly"]]
+        if flagged.empty:
+            lines.append("No potential anomalies were flagged.")
+        else:
+            names = [f"{d.year} Q{d.quarter}" for d in flagged["Date"]]
+            lines.append(f"{len(names)} potential anomalies were flagged: {', '.join(names)}.")
+            actions.append(f"Verify the records and field conditions for {', '.join(names[-3:])}.")
+    except Exception as exc:
+        lines.append(f"Anomaly detection not available: {exc}")
+
+    return lines, actions
+
+
+def bullet_list(items):
+    st.markdown("\n".join(f"- {item}" for item in items))
 
 
 # =====================================================
@@ -947,6 +1002,20 @@ elif page == "Data Exploration":
             )
             show_chart(fig, 350)
 
+        st.markdown("### Production Distribution")
+        fig = px.histogram(filtered, x="Production_MT", nbins=20,
+                           color_discrete_sequence=["#1f6b45"])
+        fig.update_layout(xaxis_title="Production (MT)", yaxis_title="Number of quarters")
+        show_chart(fig, 320)
+
+        st.markdown("### Missing-Value Analysis")
+        expected = (year_range[1] - year_range[0] + 1) * len(selected_quarters)
+        present = len(filtered[["Year", "Quarter"]].drop_duplicates())
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Missing Quarters", expected - present)
+        m2.metric("Invalid Rows Removed", df.attrs.get("rows_removed", 0))
+        m3.metric("Zero Values", int((filtered["Production_MT"] == 0).sum()))
+
         st.markdown("### Dataset Records")
         view = table_view(filtered)
         st.dataframe(view, use_container_width=True, hide_index=True)
@@ -1172,6 +1241,20 @@ elif page == "Interactive Visualization":
                 show_chart(fig, 350)
 
 
+        st.markdown("### Drill-Down by Year")
+        drill_year = st.selectbox(
+            "Select a year to see its quarters",
+            sorted(visual_data["Year"].unique(), reverse=True)
+        )
+        detail = visual_data[visual_data["Year"] == drill_year].copy()
+        detail["Quarter"] = detail["Quarter"].map(lambda q: f"Q{q}")
+        fig = px.bar(detail, x="Quarter", y="Production_MT", color="Croptype",
+                     barmode="group", title=f"Quarterly Production in {drill_year}")
+        show_chart(fig, 350)
+        st.dataframe(table_view(visual_data[visual_data["Year"] == drill_year]),
+                     use_container_width=True, hide_index=True)
+
+
 # =====================================================
 # INTERPRETATION AND INSIGHTS
 # =====================================================
@@ -1213,6 +1296,10 @@ elif page == "Interpretation & Insights":
 - The selected corn category is **{selected_crop}**.
 """)
 
+        st.markdown("### Forecast and Anomaly Findings")
+        st.caption("Based on the full history of the selected category.")
+        bullet_list(analysis_summary(selected_crop)[0])
+
         st.markdown("### Interpretation Reminder")
         st.info(
             "These observations describe patterns in the available dataset. "
@@ -1232,6 +1319,10 @@ elif page == "Decision Support":
         "Decision Support",
         "Use historical patterns and analytical results as supporting information for planning."
     )
+
+    st.markdown(f"### Recommended Actions for {selected_crop}")
+    st.caption("Based on the full history of the selected category. For review, not final decisions.")
+    bullet_list(analysis_summary(selected_crop)[1])
 
     st.markdown("### Planning Considerations")
 
@@ -1277,6 +1368,20 @@ elif page == "Reporting":
     r1.metric("Report Records", f"{len(report):,}")
     r2.metric("Corn Category", selected_crop)
     r3.metric("Selected Years", f"{year_range[0]}–{year_range[1]}")
+
+    st.markdown("### Analytical Summary Report")
+    findings, actions = analysis_summary(selected_crop)
+    summary = "\n".join(
+        ["CORN PRODUCTION ANALYTICAL SUMMARY", "Agusan del Sur",
+         f"Category: {selected_crop}",
+         f"Data used: {df['Year'].min()}-{df['Year'].max()} (full history)", "", "FINDINGS"]
+        + [f"- {x}" for x in findings] + ["", "RECOMMENDED ACTIONS"]
+        + [f"- {x}" for x in actions]
+        + ["", "Forecasts are estimates. Anomaly flags do not show causes."]
+    )
+    st.text(summary)
+    st.download_button("⬇ Download Summary Report", summary.encode("utf-8"),
+                       "corn_summary_report.txt", "text/plain")
 
     st.markdown("### Production Data Report")
 
