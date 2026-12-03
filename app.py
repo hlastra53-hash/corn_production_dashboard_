@@ -186,6 +186,63 @@ div[data-testid="stDataFrame"] {
     overflow: hidden;
 }
 hr { border-color: #e2ebe3; }
+/* SIDEBAR READABILITY FIX */
+section[data-testid="stSidebar"] [data-testid="stExpander"] details {
+    background: rgba(255,255,255,0.07) !important;
+    border-color: rgba(255,255,255,0.30) !important;
+}
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary,
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {
+    background: #1f5a3b !important;
+}
+section[data-testid="stSidebar"] [data-testid="stExpander"] summary * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {
+    color: #d6e9dc !important;
+    opacity: 1 !important;
+}
+section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
+    background: #ffffff !important;
+}
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] *,
+section[data-testid="stSidebar"] [data-testid="stFileUploader"] section * {
+    color: #174b31 !important;
+    -webkit-text-fill-color: #174b31 !important;
+}
+/* DESIGN: SIDEBAR AND CARDS */
+.stApp { background: #f4f7f4; }
+section[data-testid="stSidebar"] { background: #103522 !important; }
+.side-label {
+    color: #8fb59d;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    margin: 14px 4px 6px;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] { width: 100%; }
+section[data-testid="stSidebar"] [role="radiogroup"] label {
+    width: 100%;
+    background: transparent !important;
+    border: none;
+}
+section[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child:not(:only-child):not([data-testid="stMarkdownContainer"]) {
+    display: none;
+}
+section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: #ffffff !important;
+}
+section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) * {
+    color: #103522 !important;
+    -webkit-text-fill-color: #103522 !important;
+    font-weight: 800 !important;
+}
+[data-testid="stMetric"], [data-testid="stPlotlyChart"] {
+    border: 1px solid #e1eae3;
+    border-radius: 16px;
+    overflow: hidden;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -253,35 +310,32 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
     st.markdown("---")
-    st.markdown("### 🧭 MENU")
-
-    page_icons = {
-        "Home": "🏠",
-        "Dashboard Overview": "📊",
-        "Data Exploration": "🗂️",
-        "Data Mining Analysis": "🔎",
-        "Interactive Visualization": "📈",
-        "Interpretation & Insights": "💡",
-        "Decision Support": "🤝",
-        "Reporting": "📄"
-    }
+    st.markdown('<div class="side-label">MENU</div>', unsafe_allow_html=True)
 
     page = st.radio(
         "Navigation",
-        list(page_icons),
-        format_func=lambda p: f"{page_icons[p]}  {p}",
+        [
+            "Home",
+            "Dashboard Overview",
+            "Data Exploration",
+            "Data Mining Analysis",
+            "Interactive Visualization",
+            "Interpretation & Insights",
+            "Decision Support",
+            "Reporting"
+        ],
         label_visibility="collapsed",
         key="main_navigation"
     )
 
     st.markdown("---")
-    st.markdown("### 🎛️ DATA FILTERS")
+    st.markdown('<div class="side-label">FILTERS</div>', unsafe_allow_html=True)
 
     # Filters are placed here after the data loads
     filter_area = st.container()
 
     st.markdown("---")
-    st.markdown("### ⚙️ DATA SOURCE")
+    st.markdown('<div class="side-label">DATA SOURCE</div>', unsafe_allow_html=True)
 
     uploaded_data = st.file_uploader(
         "Upload cleaned PSA CSV",
@@ -439,7 +493,7 @@ filtered = df[
 # =====================================================
 
 REPORT_COLUMNS = ["Province", "Croptype", "Year", "Quarter", "Production_MT"]
-GREENS = ["#26734d", "#8bbf74", "#d1a84b"]
+GREENS = ["#1f6b45", "#e0ac39", "#8bbf74"]
 
 
 def page_header(eyebrow, title, description):
@@ -456,10 +510,10 @@ def page_header(eyebrow, title, description):
 def style_chart(fig, height=380):
     fig.update_layout(
         height=height,
-        paper_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="white",
         plot_bgcolor="white",
         font=dict(family="DM Sans, sans-serif", color="#33483a"),
-        margin=dict(l=15, r=15, t=45, b=15),
+        margin=dict(l=20, r=20, t=60, b=20),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
         xaxis=dict(showgrid=False, linecolor="#dce7de"),
         yaxis=dict(gridcolor="#edf2ee", zeroline=False, linecolor="#dce7de")
